@@ -6,7 +6,7 @@ import {
 
 export const currentUser = {
   name: "Alex Rivera",
-  role: "Lead",
+  role: "Lead", // Roles: Student, Lead, Admin
   avatar: "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=800&auto=format&fit=crop&q=60&ixlib=rb-4.0.3",
   studentId: "2023CS104"
 };
@@ -90,8 +90,8 @@ export const upcomingEvents = [
     id: 2,
     title: "Vivid UI Workshop",
     club: "Canvas Society",
-    date: "MAR 18, 2025",
-    time: "2:00 PM",
+    date: "MAR 15, 2025",
+    time: "4:30 PM",
     location: "Studio 2B",
     attendees: 45,
     type: "Workshop",
@@ -101,7 +101,7 @@ export const upcomingEvents = [
     id: 3,
     title: "Campus Cricket Cup",
     club: "Athletica",
-    date: "MAR 22, 2025",
+    date: "MAR 18, 2025",
     time: "11:00 AM",
     location: "Main Ground",
     attendees: 120,
@@ -115,28 +115,28 @@ export const recentAnnouncements = [
     id: 1,
     title: "Core Team Applications Open",
     club: "TECH SYNDICATE",
-    time: "2 hours ago",
-    content: "We are looking for enthusiastic individuals to join our core team for the 2025-26 tenure."
+    time: "JUST NOW",
+    content: "We are looking for enthusiastic individuals to join our core team for the upcoming tenure. Submit by tonight."
   },
   {
     id: 2,
+    title: "Cricket Tryouts Postponed",
+    club: "ATHLETICA",
+    time: "2h ago",
+    content: "Due to rain, tryouts are moved to coming Saturday at the same venue. Stay tuned."
+  },
+  {
+    id: 3,
     title: "Annual Fest Dates Announced",
     club: "STUDENT COUNCIL",
     time: "1 day ago",
     content: "Get ready for the biggest cultural fest of the year! Save the dates: April 10-12."
-  },
-  {
-    id: 3,
-    title: "Cricket Tryouts Postponed",
-    club: "ATHLETICA",
-    time: "3 hours ago",
-    content: "Due to rain, tryouts are moved to coming Saturday."
   }
 ];
 
 export const stats = [
-  { label: "Participation", value: "85%", icon: Zap, change: "+12% this month" },
-  { label: "Active Clubs", value: "24", icon: Trophy, change: "+2 this sem" },
-  { label: "Events Done", value: "156", icon: Calendar, change: "On track" },
-  { label: "Global Visits", value: "12k", icon: Globe, change: "+1.2k today" },
+  { label: "Participation", value: "85%", icon: Zap, change: "+12%" },
+  { label: "Active Clubs", value: "24", icon: Trophy, change: "On Track" },
+  { label: "Events Done", value: "156", icon: Calendar, change: "+5" },
+  { label: "Global Visits", value: "12k", icon: Globe, change: "Live" },
 ];
