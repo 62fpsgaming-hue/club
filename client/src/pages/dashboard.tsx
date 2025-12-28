@@ -1,19 +1,21 @@
 
 import Shell from "@/components/layout/Shell";
-import { clubs, stats, upcomingEvents, recentAnnouncements, currentUser } from "@/lib/mock-data";
+import { clubs, stats, upcomingEvents, recentAnnouncements } from "@/lib/mock-data";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { 
   ArrowRight, Calendar, MapPin, Users, Clock, 
-  Sparkles, CheckCircle2, AlertCircle,
-  Zap, Trophy, Globe, MoreHorizontal
+  Sparkles, Zap, Trophy, Globe
 } from "lucide-react";
 import { Link } from "wouter";
 import { cn } from "@/lib/utils";
+import { useAuth } from "@/hooks/use-auth";
 
 export default function Dashboard() {
+  const { user } = useAuth();
+  
   return (
     <Shell>
       <div className="space-y-12 pb-10">
@@ -25,10 +27,12 @@ export default function Dashboard() {
                <span className="text-xs font-black uppercase tracking-[0.2em] text-primary bg-primary/10 px-2 py-0.5 rounded">Campus OS</span>
             </div>
             <h1 className="text-4xl md:text-5xl font-heading font-black tracking-tight leading-tight">
-              Hey, {currentUser.name.split(' ')[0]}!
+              Hey, {user?.name.split(' ')[0]}!
             </h1>
             <p className="text-muted-foreground text-lg max-w-lg">
-              Campus is buzzing today. You've got <span className="text-foreground font-bold">2 events</span> starting soon.
+              {user?.role === "LEAD" 
+                ? "Your club metrics are looking great this week. Ready to lead?" 
+                : "Campus is buzzing today. You've got 2 events starting soon."}
             </p>
           </div>
           <div className="flex items-center gap-3">
@@ -56,7 +60,6 @@ export default function Dashboard() {
             <div className="relative space-y-6 before:absolute before:left-0 before:top-4 before:bottom-4 before:w-[2px] before:bg-gradient-to-b before:from-primary/50 before:via-border before:to-transparent pl-8">
               {upcomingEvents.slice(0, 2).map((event, idx) => (
                 <div key={event.id} className="relative group">
-                  {/* Timeline Node */}
                   <div className={cn(
                     "absolute -left-10 top-1/2 -translate-y-1/2 h-4 w-4 rounded-full border-4 border-background z-10 transition-transform duration-300 group-hover:scale-125 shadow-lg shadow-primary/20",
                     idx === 0 ? "bg-primary" : "bg-muted-foreground"

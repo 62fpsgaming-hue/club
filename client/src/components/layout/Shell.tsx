@@ -2,15 +2,16 @@
 import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 import { AppSidebar } from "./AppSidebar";
 import { Toaster } from "@/components/ui/toaster";
-import { Bell, Search, Plus, Sparkles, UserCircle } from "lucide-react";
+import { Bell, Search, Plus, Sparkles } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { currentUser } from "@/lib/mock-data";
+import { useAuth } from "@/hooks/use-auth";
 import { useLocation } from "wouter";
 
 export default function Shell({ children }: { children: React.ReactNode }) {
   const [location] = useLocation();
+  const { user } = useAuth();
   const isClubContext = location.startsWith("/club/");
   
   return (
@@ -27,7 +28,7 @@ export default function Shell({ children }: { children: React.ReactNode }) {
               {/* Context Indicator */}
               <div className="flex items-center gap-2">
                 <Badge variant="outline" className="rounded-full bg-secondary/50 font-bold text-[10px] uppercase tracking-wider px-2 border-primary/20 text-primary">
-                  {currentUser.role}
+                  {user?.role}
                 </Badge>
                 {isClubContext && (
                   <Badge className="rounded-full bg-primary text-white font-bold text-[10px] uppercase tracking-wider px-2 border-none">
@@ -47,7 +48,7 @@ export default function Shell({ children }: { children: React.ReactNode }) {
             
             <div className="flex items-center gap-3">
               {/* Contextual Primary Action */}
-              {currentUser.role === "Lead" ? (
+              {user?.role === "LEAD" ? (
                 <Button size="sm" className="rounded-full px-4 h-9 shadow-lg shadow-primary/20 hidden sm:flex">
                   <Plus className="mr-2 h-4 w-4" /> Create Event
                 </Button>

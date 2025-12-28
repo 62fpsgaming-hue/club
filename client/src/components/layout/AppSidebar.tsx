@@ -25,14 +25,17 @@ import {
   Settings,
   ShieldCheck,
   ChevronRight,
-  Sparkles,
-  Circle
+  Circle,
+  LogOut
 } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { currentUser, clubs } from "@/lib/mock-data";
+import { clubs } from "@/lib/mock-data";
+import { useAuth } from "@/hooks/use-auth";
+import { Button } from "@/components/ui/button";
 
 export function AppSidebar() {
   const [location] = useLocation();
+  const { user, logout } = useAuth();
 
   // Zone 1: Platform
   const platformItems = [
@@ -46,15 +49,18 @@ export function AppSidebar() {
   const clubId = isClubContext ? location.split("/")[2] : null;
   const activeClub = clubs.find(c => c.id === clubId);
 
+  // Filter based on role
   const clubContextItems = [
     { title: "Club Home", url: `/club/${clubId}`, icon: LayoutDashboard },
-    { title: "Collaboration", url: "/collaboration", icon: MessageSquare },
-    { title: "Resources", url: "/resources", icon: FileText },
+    ...(user?.role === "LEAD" || user?.role === "MEMBER" ? [
+      { title: "Collaboration", url: "/collaboration", icon: MessageSquare },
+      { title: "Resources", url: "/resources", icon: FileText },
+    ] : []),
     { title: "Elections", url: "/elections", icon: Vote },
   ];
 
   const systemItems = [
-    { title: "Admin Panel", url: "/admin", icon: ShieldCheck },
+    ...(user?.role === "LEAD" ? [{ title: "Admin Tools", url: "/admin", icon: ShieldCheck }] : []),
     { title: "Settings", url: "/settings", icon: Settings },
   ];
 
@@ -148,18 +154,26 @@ export function AppSidebar() {
         </SidebarGroup>
       </SidebarContent>
 
-      <SidebarFooter className="p-4 border-t border-sidebar-border/50">
+      <SidebarFooter className="p-4 border-t border-sidebar-border/50 space-y-2">
          <div className="flex items-center gap-3 p-2 rounded-2xl hover:bg-secondary/50 transition-colors cursor-pointer group">
             <Avatar className="h-10 w-10 border-2 border-primary/20 shadow-sm">
-              <AvatarImage src={currentUser.avatar} />
-              <AvatarFallback>AR</AvatarFallback>
+              <AvatarImage src={user?.avatar || ""} />
+              <AvatarFallback>{user?.name?.[0] || "U"}</AvatarFallback>
             </Avatar>
             <div className="flex flex-col group-data-[collapsible=icon]:hidden overflow-hidden">
-              <span className="text-sm font-black truncate">{currentUser.name}</span>
-              <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider">{currentUser.role}</span>
+              <span className="text-sm font-black truncate">{user?.name}</span>
+              <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider">{user?.role}</span>
             </div>
-            <ChevronRight className="h-4 w-4 ml-auto text-muted-foreground group-data-[collapsible=icon]:hidden" />
          </div>
+         <Button 
+            variant="ghost" 
+            size="sm" 
+            className="w-full justify-start text-destructive hover:bg-destructive/10 hover:text-destructive group-data-[collapsible=icon]:px-0 group-data-[collapsible=icon]:justify-center"
+            onClick={logout}
+          >
+            <LogOut className="h-4 w-4 mr-2 group-data-[collapsible=icon]:mr-0" />
+            <span className="group-data-[collapsible=icon]:hidden">Logout</span>
+         </Button>
       </SidebarFooter>
       <SidebarRail />
     </Sidebar>
