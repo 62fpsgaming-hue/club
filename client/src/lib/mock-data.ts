@@ -1,12 +1,12 @@
 
 import { 
   Code, Palette, Cpu, Zap, BookOpen, Users, Trophy, Globe, 
-  Calendar, CheckCircle2, Clock, BarChart3
+  Calendar, CheckCircle2, Clock, BarChart3, Music, Dumbbell
 } from "lucide-react";
 
 export const currentUser = {
   name: "Alex Rivera",
-  role: "Student",
+  role: "Lead",
   avatar: "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=800&auto=format&fit=crop&q=60&ixlib=rb-4.0.3",
   studentId: "2023CS104"
 };
@@ -23,11 +23,12 @@ export const clubs = [
     icon: Code,
     color: "text-blue-500",
     bgColor: "bg-blue-500/10",
+    accentColor: "blue",
     status: "Recruiting",
     tags: ["Coding", "Hackathons", "AI/ML"]
   },
   {
-    id: "design-society",
+    id: "canvas-society",
     name: "Canvas Society",
     category: "Cultural",
     description: "Where art meets innovation. Digital art, fine arts, and UI/UX.",
@@ -35,27 +36,29 @@ export const clubs = [
     banner: "https://images.unsplash.com/photo-1501084817091-a4f3d1d19e07?w=1600&auto=format&fit=crop&q=60&ixlib=rb-4.0.3",
     members: 89,
     icon: Palette,
-    color: "text-purple-500",
-    bgColor: "bg-purple-500/10",
+    color: "text-pink-500",
+    bgColor: "bg-pink-500/10",
+    accentColor: "pink",
     status: "Closed",
     tags: ["Art", "Design", "Exhibitions"]
   },
   {
-    id: "robotics-core",
-    name: "RoboCore",
-    category: "Technical",
-    description: "Building the future of automation. Drones, bots, and embedded systems.",
-    logo: "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=800&auto=format&fit=crop&q=60&ixlib=rb-4.0.3",
-    banner: "https://images.unsplash.com/photo-1561557944-6e7860d1a7eb?w=1600&auto=format&fit=crop&q=60&ixlib=rb-4.0.3",
-    members: 56,
-    icon: Cpu,
-    color: "text-orange-500",
-    bgColor: "bg-orange-500/10",
-    status: "Recruiting",
-    tags: ["Robotics", "Hardware", "IoT"]
+    id: "sports-united",
+    name: "Athletica",
+    category: "Sports",
+    description: "Excellence in every field. Join the campus sports legacy.",
+    logo: "https://images.unsplash.com/photo-1461896756913-c8b40e725004?w=800&auto=format&fit=crop&q=60&ixlib=rb-4.0.3",
+    banner: "https://images.unsplash.com/photo-1541252260730-0412e8e2108e?w=1600&auto=format&fit=crop&q=60&ixlib=rb-4.0.3",
+    members: 210,
+    icon: Dumbbell,
+    color: "text-green-500",
+    bgColor: "bg-green-500/10",
+    accentColor: "green",
+    status: "Open",
+    tags: ["Fitness", "Tournaments", "Cricket"]
   },
   {
-    id: "debate-club",
+    id: "orators",
     name: "Orators",
     category: "Literary",
     description: "Voice your opinion. Debate, MUNs, and public speaking.",
@@ -63,24 +66,11 @@ export const clubs = [
     banner: "https://images.unsplash.com/photo-1475721027767-pqs?w=1600&auto=format&fit=crop&q=60&ixlib=rb-4.0.3",
     members: 74,
     icon: Users,
-    color: "text-emerald-500",
-    bgColor: "bg-emerald-500/10",
+    color: "text-amber-500",
+    bgColor: "bg-amber-500/10",
+    accentColor: "amber",
     status: "Open",
     tags: ["Debate", "Speech", "MUN"]
-  },
-  {
-    id: "entrepreneurship",
-    name: "E-Cell",
-    category: "Startup",
-    description: "Fostering the spirit of entrepreneurship. From idea to IPO.",
-    logo: "https://images.unsplash.com/photo-1556761175-5973dc0f32e7?w=800&auto=format&fit=crop&q=60&ixlib=rb-4.0.3",
-    banner: "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=1600&auto=format&fit=crop&q=60&ixlib=rb-4.0.3",
-    members: 110,
-    icon: Zap,
-    color: "text-yellow-500",
-    bgColor: "bg-yellow-500/10",
-    status: "Recruiting",
-    tags: ["Business", "Startup", "Finance"]
   }
 ];
 
@@ -89,7 +79,7 @@ export const upcomingEvents = [
     id: 1,
     title: "HackOverflow 2025",
     club: "Tech Syndicate",
-    date: "Mar 15, 2025",
+    date: "MAR 15, 2025",
     time: "10:00 AM",
     location: "Main Auditorium",
     attendees: 340,
@@ -98,25 +88,25 @@ export const upcomingEvents = [
   },
   {
     id: 2,
-    title: "UI/UX Workshop",
+    title: "Vivid UI Workshop",
     club: "Canvas Society",
-    date: "Mar 18, 2025",
+    date: "MAR 18, 2025",
     time: "2:00 PM",
-    location: "Lab 3",
+    location: "Studio 2B",
     attendees: 45,
     type: "Workshop",
     image: "https://images.unsplash.com/photo-1542744094-3a31f272c490?w=800&auto=format&fit=crop&q=60&ixlib=rb-4.0.3"
   },
   {
     id: 3,
-    title: "Startup Pitch Day",
-    club: "E-Cell",
-    date: "Mar 22, 2025",
+    title: "Campus Cricket Cup",
+    club: "Athletica",
+    date: "MAR 22, 2025",
     time: "11:00 AM",
-    location: "Seminar Hall",
+    location: "Main Ground",
     attendees: 120,
-    type: "Competition",
-    image: "https://images.unsplash.com/photo-1559136555-9303baea8ebd?w=800&auto=format&fit=crop&q=60&ixlib=rb-4.0.3"
+    type: "Tournament",
+    image: "https://images.unsplash.com/photo-1531415074968-036ba1b575da?w=800&auto=format&fit=crop&q=60&ixlib=rb-4.0.3"
   }
 ];
 
@@ -124,22 +114,29 @@ export const recentAnnouncements = [
   {
     id: 1,
     title: "Core Team Applications Open",
-    club: "Tech Syndicate",
+    club: "TECH SYNDICATE",
     time: "2 hours ago",
     content: "We are looking for enthusiastic individuals to join our core team for the 2025-26 tenure."
   },
   {
     id: 2,
     title: "Annual Fest Dates Announced",
-    club: "Student Council",
+    club: "STUDENT COUNCIL",
     time: "1 day ago",
     content: "Get ready for the biggest cultural fest of the year! Save the dates: April 10-12."
+  },
+  {
+    id: 3,
+    title: "Cricket Tryouts Postponed",
+    club: "ATHLETICA",
+    time: "3 hours ago",
+    content: "Due to rain, tryouts are moved to coming Saturday."
   }
 ];
 
 export const stats = [
-  { label: "Active Clubs", value: "24", icon: Trophy, change: "+2 this month" },
-  { label: "Total Events", value: "156", icon: Calendar, change: "+12% vs last sem" },
-  { label: "Active Members", value: "2.4k", icon: Users, change: "85% participation" },
-  { label: "Platform Visits", value: "12k", icon: Globe, change: "+1.2k today" },
+  { label: "Participation", value: "85%", icon: Zap, change: "+12% this month" },
+  { label: "Active Clubs", value: "24", icon: Trophy, change: "+2 this sem" },
+  { label: "Events Done", value: "156", icon: Calendar, change: "On track" },
+  { label: "Global Visits", value: "12k", icon: Globe, change: "+1.2k today" },
 ];
