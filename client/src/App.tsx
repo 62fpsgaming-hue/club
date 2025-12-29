@@ -14,11 +14,15 @@ import Resources from "@/pages/resources";
 import Collaboration from "@/pages/collaboration";
 import AuthPage from "@/pages/auth-page";
 
-function ProtectedRoute({ component: Component, ...rest }: { component: React.ComponentType<any>, [key: string]: any }) {
+function ProtectedRoute({ component: Component, roles, ...rest }: { component: React.ComponentType<any>, roles?: string[], [key: string]: any }) {
   const { user, isLoading } = useAuth();
   
   if (isLoading) return null;
   if (!user) return <Redirect to="/auth" />;
+  
+  if (roles && !roles.includes(user.role)) {
+    return <Redirect to="/" />;
+  }
   
   return <Component {...rest} />;
 }
@@ -45,13 +49,18 @@ function Router() {
         <ProtectedRoute component={ClubDetails} />
       </Route>
       <Route path="/resources">
-        <ProtectedRoute component={Resources} />
+        <ProtectedRoute 
+          component={Resources} 
+          roles={["LEAD", "MEMBER"]} 
+        />
       </Route>
       <Route path="/collaboration">
-        <ProtectedRoute component={Collaboration} />
+        <ProtectedRoute 
+          component={Collaboration} 
+          roles={["LEAD", "MEMBER"]} 
+        />
       </Route>
       
-      {/* Fallback to 404 */}
       <Route component={NotFound} />
     </Switch>
   );
